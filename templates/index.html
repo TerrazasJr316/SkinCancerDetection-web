@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detección de Cáncer de Piel (ResNet50)</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Detector de Melanoma (Skin Cancer)</h1>
+        <p>Análisis IA con Arquitectura ResNet50 y AlexNet</p>
+    </header>
+
+    <div class="search-container">
+        <input type="number" id="image-id-input" placeholder="ID Toma (0 - 10014)" min="0" max="10014">
+        <button id="btn-search">Analizar Toma</button>
+        <button id="btn-random" class="secondary">Muestra Aleatoria</button>
+        <button id="btn-random-tumor" class="secondary" style="background-color:#e67e22; color:white;">Aleatorio con Lesión</button>
+    </div>
+
+    <div id="loading" class="hidden">Procesando imágenes en la nube...</div>
+    <div id="error-msg" class="hidden"></div>
+
+    <div id="results-area" class="hidden">
+        <div class="patient-info">
+            <h2 id="patient-id-display">Paciente ID: --</h2>
+            <h3 id="isic-id-display" style="font-size: 0.9rem; color: #777;">ISIC: --</h3>
+            <div class="predictions">
+                <span id="pred-resnet">ResNet50: --% (Malignidad)</span>
+                <span id="pred-alexnet">AlexNet: --%</span>
+            </div>
+        </div>
+
+        <div class="tomas-grid">
+            <div class="toma-card">
+                <h3>1. Dermatoscopia</h3>
+                <div class="canvas-container">
+                    <canvas id="canvas-mri"></canvas>
+                </div>
+                <p>Imagen Original</p>
+            </div>
+            <div class="toma-card">
+                <h3>2. ROI / Lesión</h3>
+                <div class="canvas-container">
+                    <canvas id="canvas-mask"></canvas>
+                </div>
+                <p>Segmentación (Malignidad)</p>
+            </div>
+            <div class="toma-card">
+                <h3>3. Diagnóstico Visual</h3>
+                <div class="canvas-container">
+                    <canvas id="canvas-overlay"></canvas>
+                </div>
+                <p>Análisis Superpuesto</p>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'app.js' %}"></script>
+</body>
+</html>
